@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hoop Donut Co. · Hand-glazed donuts on Far Gosford Street, Coventry</title>
+<meta name="description" content="Four hand-glazed ring donuts baked every morning in Coventry. Spin the carousel, build a box of six and collect it the same day.">
+<meta name="theme-color" content="#f7c843">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://hoop-donuts-soheil.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hoop Donut Co.">
+<meta property="og:title" content="Hoop Donut Co. | Website by Soheil Sohrabi">
+<meta property="og:description" content="Donut shop site with a 3D flavour wheel and a box-of-six builder.">
+<meta property="og:url" content="https://hoop-donuts-soheil.netlify.app/">
+<meta property="og:image" content="https://soheilsohrabi.com/assets/og/hoop-donuts.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hoop Donut Co. website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hoop Donut Co. | Website by Soheil Sohrabi">
+<meta name="twitter:description" content="Donut shop site with a 3D flavour wheel and a box-of-six builder.">
+<meta name="twitter:image" content="https://soheilsohrabi.com/assets/og/hoop-donuts.jpg">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Hoop Donut Co. home"><span class="ring"></span>Hoop</a>
+  <nav aria-label="Main">
+    <a href="#flavours">Flavours</a><a href="#box">Build a box</a><a href="#visit">Visit</a>
+  </nav>
+  <button class="bag" id="bagBtn" aria-label="Open your box"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 9h18l-2 11H5L3 9Zm4 0 5-6 5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span id="bagCount">0</span></button>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-roledescription="carousel" aria-label="Donut flavours">
+  <div class="fruit" id="fruit" aria-hidden="true"></div>
+  <div class="stage" id="stage">
+    <div class="ring3d" id="ring"></div>
+  </div>
+  <div class="copy">
+    <p class="eyebrow">Baked at 6am · Far Gosford Street, Coventry</p>
+    <h1><span class="script">Donuts</span><span class="sr"> — hand-glazed ring donuts in Coventry</span></h1>
+    <p class="flav" id="flavName" aria-live="polite"></p>
+    <p class="lede" id="flavDesc"></p>
+    <div class="cta">
+      <button class="btn" id="heroAdd">Add to box · <span id="heroPrice"></span></button>
+      <a class="btn ghost" href="#box">Build a box of 6</a>
+    </div>
+    <div class="thumbs" id="thumbs" role="tablist" aria-label="Choose a flavour"></div>
+  </div>
+  <button class="arrow prev" id="prev" aria-label="Previous flavour">‹</button>
+  <button class="arrow next" id="next" aria-label="Next flavour">›</button>
+</section>
+
+<section class="flavours" id="flavours">
+  <div class="wrap">
+    <h2>Four glazes, baked every morning</h2>
+    <p class="sub">Brioche dough proved overnight, fried in rapeseed oil at 180°, glazed while warm. When a tray sells out, it's gone until tomorrow.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="spin" id="spin" aria-label="How a Hoop donut is made">
+  <div class="spin-sticky">
+    <div class="spin-donut"><img id="spinImg" src="img/pink.webp" alt="" width="587" height="584"></div>
+    <ol class="steps">
+      <li><b>18 hours</b> The dough rests overnight in the fridge so the crumb turns light and a little tangy.</li>
+      <li><b>90 seconds a side</b> Each ring floats in oil at 180°, then drains on a rack for two minutes.</li>
+      <li><b>One dip</b> Glaze goes on while the donut is still warm, so it sets into a thin shell.</li>
+      <li><b>By 4pm</b> Whatever is left goes to the Coventry food bank at closing.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="box" id="box">
+  <div class="wrap boxwrap">
+    <div>
+      <h2>Build a box of six</h2>
+      <p class="sub">Mix any flavours. Six donuts cost <b>£12</b> instead of £15. Pick a collection time and we'll have it glazed and boxed.</p>
+      <div class="picker" id="picker"></div>
+    </div>
+    <div class="boxcard">
+      <div class="crate" id="crate" aria-label="Your box"></div>
+      <p class="boxsum" id="boxSum"></p>
+      <form id="order" novalidate>
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <div class="row">
+          <label>Day<input name="date" type="date" required></label>
+          <label>Time<select name="time"></select></label>
+        </div>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn full" type="submit">Reserve for collection</button>
+      </form>
+      <div class="done" id="done" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap visitwrap">
+    <div>
+      <h2>Find the shop on Far Gosford Street</h2>
+      <p class="sub">A blue door between the bike shop and the record shop, five minutes' walk from Coventry University.</p>
+      <p class="open" id="openNow"></p>
+    </div>
+    <table class="hours" id="hours"><caption class="sr">Opening hours</caption></table>
+  </div>
+  <p class="bigword" aria-hidden="true">Far Gosford Street</p>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Hoop Donut Co.</b> · Far Gosford Street, Coventry · hello@hoop-donuts.example</p>
+    <p class="credit">Illustrations and layout from <a href="https://www.figma.com/community/file/1350372551130805235" rel="noopener">“Donut – 3D Carousel Figma Animation Prototyping Website UI Design”</a> by Flowbyte by SYNC, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Built by <a href="https://soheilsohrabi.com">Soheil Sohrabi</a>.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

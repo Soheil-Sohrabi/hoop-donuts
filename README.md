@@ -40,6 +40,10 @@ npx serve .
 | `index.html` | the page |
 | `style.css` | styles |
 
+## Design credit
+
+Design: [Donut – 3D Carousel Figma Animation Prototyping Website UI Design](https://www.figma.com/community/file/1350372551130805235) by **Flowbyte by SYNC**, from Figma Community, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed and turned into a working site in code.
+
 ## Author
 
 Soheil Sohrabi, web designer and developer in Coventry, UK: [soheilsohrabi.com](https://soheilsohrabi.com)
